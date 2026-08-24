@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryStep — تعلم الإنجليزية عبر القصص</title>
+<meta name="description" content="تعلم الإنجليزية خطوة بخطوة من خلال قصص قصيرة مسموعة، مستوى A1، مع الترجمة العربية.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234F46E5'/%3E%3Cpath d='M14 20c6-3 12-3 18 1v24c-6-4-12-4-18-1V20z' fill='white'/%3E%3Cpath d='M50 20c-6-3-12-3-18 1v24c6-4 12-4 18-1V20z' fill='white' fill-opacity='0.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#4F46E5;
+    --primary-dark:#3730A3;
+    --secondary:#7C3AED;
+    --background:#F5F5FB;
+    --surface:#FFFFFF;
+    --text:#1E1B2E;
+    --muted:#6B6780;
+    --success:#16A34A;
+    --error:#DC2626;
+    --border:#E4E2F1;
+    --active-word:#FDE68A;
+    --shadow: 0 1px 3px rgba(30,27,46,0.06), 0 1px 2px rgba(30,27,46,0.04);
+    --shadow-lg: 0 8px 24px rgba(30,27,46,0.08);
+    --radius: 14px;
+  }
+  [data-theme="dark"]{
+    --primary:#818CF8;
+    --primary-dark:#A5B4FC;
+    --secondary:#C4B5FD;
+    --background:#15131F;
+    --surface:#1E1B2E;
+    --text:#F2F1FA;
+    --muted:#A6A2BE;
+    --border:#322D45;
+    --active-word:#78350F;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--background);
+    color:var(--text);
+    font-family:'Cairo','Inter',sans-serif;
+    line-height:1.7;
+    transition:background .2s ease, color .2s ease;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  a{color:inherit;}
+
+  /* NAVBAR */
+  .navbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(6px);
+  }
+  .navbar-inner{
+    max-width:1080px; margin:0 auto; padding:12px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-weight:700; font-size:19px; color:var(--text); text-decoration:none;}
+  .brand svg{width:34px; height:34px; flex-shrink:0;}
+  .nav-links{display:flex; align-items:center; gap:4px; font-family:'Inter',sans-serif; font-size:14.5px;}
+  .nav-links a{
+    padding:8px 12px; border-radius:8px; text-decoration:none; color:var(--muted); font-weight:500;
+    transition:background .15s ease, color .15s ease;
+  }
+  .nav-links a.active{color:var(--primary); background:color-mix(in srgb, var(--primary) 12%, transparent);}
+  .nav-links a.disabled{opacity:.45; cursor:default; pointer-events:none;}
+  .nav-links .soon{font-size:10px; background:var(--border); padding:1px 6px; border-radius:99px; margin-inline-start:4px; font-family:'Tajawal',sans-serif;}
+  .nav-right{display:flex; align-items:center; gap:10px;}
+  .theme-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+  }
+  .theme-btn:hover{background:var(--background);}
+  .theme-btn svg{width:18px;height:18px;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+  .hamburger-btn{
+    display:none; width:38px; height:38px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); cursor:pointer; align-items:center; justify-content:center;
+  }
+  .hamburger-btn svg{width:19px;height:19px;}
+  @media (max-width:720px){ .hamburger-btn{display:flex;} }
+  .mobile-nav{
+    display:none; flex-direction:column; gap:2px; padding:8px 20px 14px;
+    border-top:1px solid var(--border); background:var(--surface);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{
+    padding:11px 10px; border-radius:8px; text-decoration:none; color:var(--muted); font-weight:500;
+    font-family:'Tajawal',sans-serif; font-size:15px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .mobile-nav a.active{color:var(--primary); background:color-mix(in srgb, var(--primary) 12%, transparent);}
+  .mobile-nav a.disabled{opacity:.45; pointer-events:none;}
+
+  /* HERO */
+  .hero{
+    padding:64px 20px 48px;
+    text-align:center;
+  }
+  .hero-tag{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.06em;
+    color:var(--primary); text-transform:uppercase;
+    background:color-mix(in srgb, var(--primary) 10%, transparent);
+    display:inline-block; padding:5px 14px; border-radius:99px; margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Poppins',sans-serif; font-weight:700; letter-spacing:-.01em;
+    font-size:clamp(15px,2.4vw,17px); color:var(--muted); margin:0 0 14px;
+  }
+  .hero h2{
+    font-family:'Cairo',sans-serif; font-weight:700;
+    font-size:clamp(28px,5vw,42px); margin:0 0 14px; color:var(--text);
+  }
+  .hero p{
+    font-family:'Tajawal',sans-serif; color:var(--muted); font-size:16px;
+    max-width:560px; margin:0 auto 28px;
+  }
+  .hero-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:15px;
+    padding:13px 26px; border-radius:10px; border:none; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; box-shadow:var(--shadow-lg);}
+  .btn-ghost{background:var(--surface); color:var(--text); border:1px solid var(--border);}
+
+  /* SECTIONS */
+  section{padding:20px 0 56px;}
+  .section-head{text-align:center; margin-bottom:28px;}
+  .section-head h3{font-family:'Cairo',sans-serif; font-size:26px; margin:0 0 8px; color:var(--text);}
+  .section-head p{font-family:'Tajawal',sans-serif; color:var(--muted); font-size:14.5px; margin:0;}
+
+  /* LEVEL CARDS */
+  .levels{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:720px){ .levels{grid-template-columns:1fr;} }
+  .level-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .level-card.active{border-color:var(--primary); box-shadow:var(--shadow-lg);}
+  .level-code{
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:30px; color:var(--primary); margin-bottom:4px;
+  }
+  .level-name{font-family:'Inter',sans-serif; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:14px;}
+  .level-badge{
+    display:inline-block; font-family:'Tajawal',sans-serif; font-size:12.5px; font-weight:700;
+    padding:5px 14px; border-radius:99px;
+  }
+  .level-badge.ready{background:color-mix(in srgb, var(--success) 15%, transparent); color:var(--success);}
+  .level-badge.soon{background:var(--border); color:var(--muted);}
+
+  /* STORY CARDS */
+  .stories-grid{display:flex; flex-direction:column; gap:16px;}
+  .story{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .story-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:20px 22px 12px;}
+  .titles{flex:1; min-width:0;}
+  .meta-row{display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;}
+  .badge{
+    font-family:'Tajawal',sans-serif; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:99px;
+  }
+  .badge-level{background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary);}
+  .badge-meta{color:var(--muted); font-size:12px; font-family:'Inter',sans-serif; display:flex; align-items:center; gap:4px;}
+  .story h4{font-family:'Poppins',sans-serif; font-weight:600; font-size:19px; margin:2px 0 3px; color:var(--text);}
+  .title-ar{font-family:'Tajawal',sans-serif; font-size:14px; color:var(--muted); direction:rtl;}
+
+  .controls{display:flex; align-items:center; gap:8px; flex-shrink:0;}
+  .play-btn{
+    width:46px; height:46px; border-radius:50%; border:none;
+    background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:transform .1s ease, box-shadow .15s ease; box-shadow:var(--shadow);
+  }
+  .play-btn:active{transform:scale(0.94);}
+  .play-btn svg{width:18px; height:18px;}
+  .waves{display:flex; align-items:center; gap:2.5px; height:16px;}
+  .waves span{width:2.5px; background:#fff; border-radius:2px; height:6px; display:inline-block;}
+  .play-btn.playing .waves span{animation: bounce 0.9s ease-in-out infinite;}
+  .play-btn.playing .waves span:nth-child(1){animation-delay:0s;}
+  .play-btn.playing .waves span:nth-child(2){animation-delay:.15s;}
+  .play-btn.playing .waves span:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{0%,100%{height:5px;} 50%{height:16px;}}
+
+  .story-body{padding:0 22px 20px;}
+
+  .player-bar{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px; padding:10px 12px;
+    background:var(--background); border-radius:10px; border:1px solid var(--border);
+  }
+  .progress-track{
+    flex:1; height:6px; background:var(--border); border-radius:99px; overflow:hidden;
+  }
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--secondary)); transition:width .1s linear;}
+  .word-count{font-family:'Inter',sans-serif; font-size:11.5px; color:var(--muted); white-space:nowrap;}
+  .speed-select{
+    font-family:'Inter',sans-serif; font-size:12px; border:1px solid var(--border); border-radius:8px;
+    background:var(--surface); color:var(--text); padding:5px 8px; cursor:pointer;
+  }
+
+  .en-text{font-size:16.5px; color:var(--text); line-height:1.85; direction:ltr; text-align:left; font-family:'Inter',serif;}
+  .en-text .word{padding:1px 2px; border-radius:3px; transition:background .12s ease;}
+  .en-text .word.active{background:var(--active-word);}
+
+  .toggle-ar{
+    font-family:'Tajawal',sans-serif; font-size:13.5px; color:var(--primary); background:none; border:none;
+    border-bottom:1px dashed var(--primary); cursor:pointer; padding:0; margin-top:14px;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .ar-text{
+    font-family:'Tajawal',sans-serif; font-size:15px; color:var(--muted); direction:rtl; text-align:right;
+    line-height:1.9; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); display:none;
+  }
+  .ar-text.shown{display:block;}
+
+  footer{
+    border-top:1px solid var(--border); padding:36px 20px; text-align:center;
+    font-family:'Tajawal',sans-serif; color:var(--muted); font-size:13.5px;
+  }
+  footer .foot-brand{font-family:'Poppins',sans-serif; font-weight:700; color:var(--text); margin-bottom:4px;}
+  footer .foot-tag{font-family:'Inter',sans-serif; font-size:12px; color:var(--muted); margin-bottom:14px;}
+
+  /* VOCAB IN STORY CARD */
+  .vocab-toggle{
+    font-family:'Tajawal',sans-serif; font-size:13.5px; color:var(--secondary); background:none; border:none;
+    border-bottom:1px dashed var(--secondary); cursor:pointer; padding:0; margin-top:12px;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .vocab-grid{
+    display:none; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);
+  }
+  .vocab-grid.shown{display:grid;}
+  .vocab-card{
+    background:var(--background); border:1px solid var(--border); border-radius:10px; padding:12px;
+  }
+  .vocab-top{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;}
+  .vocab-word{font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--text); direction:ltr;}
+  .vocab-ar{font-family:'Tajawal',sans-serif; font-size:13px; color:var(--primary); margin-bottom:6px; direction:rtl;}
+  .vocab-ex{font-family:'Inter',sans-serif; font-size:12px; color:var(--muted); direction:ltr; text-align:left;}
+  .vocab-actions{display:flex; align-items:center; gap:6px; margin-top:8px;}
+  .icon-btn{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:var(--surface);
+    color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .icon-btn svg{width:13px; height:13px;}
+  .save-btn{
+    font-family:'Tajawal',sans-serif; font-size:11.5px; border:1px solid var(--border); background:var(--surface);
+    color:var(--muted); border-radius:99px; padding:4px 10px; cursor:pointer; display:flex; align-items:center; gap:4px;
+  }
+  .save-btn.saved{background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary); border-color:var(--primary);}
+
+  /* VOCAB PAGE */
+  .vocab-tabs{display:flex; gap:8px; justify-content:center; margin-bottom:22px; flex-wrap:wrap;}
+  .vtab{
+    font-family:'Tajawal',sans-serif; font-size:13.5px; font-weight:600; padding:8px 18px; border-radius:99px;
+    border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer;
+  }
+  .vtab.active{background:var(--primary); color:#fff; border-color:var(--primary);}
+  .vocab-page-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;}
+  .vocab-empty{
+    text-align:center; padding:40px 20px; color:var(--muted); font-family:'Tajawal',sans-serif; font-size:14.5px;
+  }
+  .vocab-empty a{color:var(--primary); font-weight:700; text-decoration:none;}
+  .flash-cta{text-align:center; margin-bottom:24px;}
+
+  /* FLASHCARD MODAL */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(20,18,32,0.55); display:none;
+    align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .flashcard-modal{
+    background:var(--surface); border-radius:18px; padding:26px; max-width:380px; width:100%;
+    box-shadow:var(--shadow-lg); text-align:center; position:relative;
+  }
+  .fc-close{
+    position:absolute; top:12px; inset-inline-end:12px; width:30px; height:30px; border-radius:50%;
+    border:none; background:var(--background); color:var(--muted); cursor:pointer; font-size:16px;
+  }
+  .fc-progress{font-family:'Inter',sans-serif; font-size:12px; color:var(--muted); margin-bottom:14px;}
+  .fc-card{
+    background:var(--background); border:1px solid var(--border); border-radius:14px; padding:36px 20px;
+    min-height:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    cursor:pointer;
+  }
+  .fc-word{font-family:'Poppins',sans-serif; font-weight:700; font-size:24px; color:var(--text); direction:ltr;}
+  .fc-hint{font-family:'Tajawal',sans-serif; font-size:12.5px; color:var(--muted);}
+  .fc-answer{font-family:'Tajawal',sans-serif; font-size:19px; color:var(--primary); font-weight:700; display:none;}
+  .fc-answer.shown{display:block;}
+  .fc-actions{display:flex; gap:10px; margin-top:18px; justify-content:center;}
+  .fc-actions button{
+    font-family:'Tajawal',sans-serif; font-size:13.5px; font-weight:700; padding:9px 16px; border-radius:9px;
+    border:none; cursor:pointer;
+  }
+  .fc-know{background:color-mix(in srgb, var(--success) 15%, transparent); color:var(--success);}
+  .fc-again{background:color-mix(in srgb, var(--error) 12%, transparent); color:var(--error);}
+
+  /* PRACTICE BUTTON IN STORY CARD */
+  .practice-toggle{
+    font-family:'Tajawal',sans-serif; font-size:13.5px; font-weight:700; color:#fff; background:var(--secondary);
+    border:none; border-radius:9px; cursor:pointer; padding:8px 16px; margin-top:14px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+
+  /* QUIZ MODAL */
+  .quiz-modal{
+    background:var(--surface); border-radius:18px; padding:28px; max-width:440px; width:100%;
+    box-shadow:var(--shadow-lg); position:relative;
+  }
+  .quiz-progress-track{height:6px; background:var(--border); border-radius:99px; overflow:hidden; margin-bottom:18px;}
+  .quiz-progress-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--secondary)); transition:width .2s ease;}
+  .quiz-progress-label{font-family:'Inter',sans-serif; font-size:12px; color:var(--muted); margin-bottom:8px; text-align:center;}
+  .quiz-type-badge{
+    display:inline-block; font-family:'Tajawal',sans-serif; font-size:11px; font-weight:700;
+    background:color-mix(in srgb, var(--secondary) 14%, transparent); color:var(--secondary);
+    padding:3px 10px; border-radius:99px; margin-bottom:10px;
+  }
+  .quiz-question{font-family:'Inter',sans-serif; font-size:17px; color:var(--text); margin-bottom:18px; direction:ltr; text-align:left; line-height:1.6;}
+  .quiz-options{display:flex; flex-direction:column; gap:9px;}
+  .quiz-option{
+    font-family:'Inter',sans-serif; font-size:14.5px; text-align:left; direction:ltr;
+    padding:12px 14px; border-radius:10px; border:1.5px solid var(--border); background:var(--background);
+    color:var(--text); cursor:pointer; transition:border-color .12s ease, background .12s ease;
+  }
+  .quiz-option:hover{border-color:var(--primary);}
+  .quiz-option.correct{border-color:var(--success); background:color-mix(in srgb, var(--success) 14%, transparent); color:var(--success); font-weight:700;}
+  .quiz-option.wrong{border-color:var(--error); background:color-mix(in srgb, var(--error) 12%, transparent); color:var(--error); font-weight:700;}
+  .quiz-option[disabled]{cursor:default;}
+  .quiz-next{
+    margin-top:18px; width:100%; font-family:'Tajawal',sans-serif; font-weight:700; font-size:14.5px;
+    padding:11px; border-radius:10px; border:none; background:var(--primary); color:#fff; cursor:pointer;
+    display:none;
+  }
+  .quiz-next.shown{display:block;}
+  .quiz-result{display:none; text-align:center;}
+  .quiz-result.shown{display:block;}
+  .quiz-result .score-big{font-family:'Poppins',sans-serif; font-weight:700; font-size:38px; color:var(--primary); margin:10px 0 4px;}
+  .quiz-result .score-label{font-family:'Tajawal',sans-serif; color:var(--muted); font-size:14px; margin-bottom:22px;}
+  .quiz-result-actions{display:flex; gap:10px; justify-content:center;}
+
+  /* DASHBOARD */
+  .dash-progress-card{
+    background:linear-gradient(135deg, var(--primary), var(--secondary)); border-radius:var(--radius);
+    padding:24px; color:#fff; margin-bottom:24px; box-shadow:var(--shadow-lg);
+  }
+  .dash-progress-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .dash-progress-title{font-family:'Inter',sans-serif; font-weight:600; font-size:14px; opacity:.9;}
+  .dash-progress-pct{font-family:'Poppins',sans-serif; font-weight:700; font-size:20px;}
+  .dash-progress-track{height:10px; background:rgba(255,255,255,0.3); border-radius:99px; overflow:hidden; margin-bottom:8px;}
+  .dash-progress-fill{height:100%; width:0%; background:#fff; border-radius:99px; transition:width .3s ease;}
+  .dash-progress-sub{font-family:'Tajawal',sans-serif; font-size:13px; opacity:.9;}
+
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px;}
+  @media (max-width:640px){ .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px;
+    text-align:center; box-shadow:var(--shadow);
+  }
+  .stat-icon{font-size:22px; margin-bottom:6px;}
+  .stat-value{font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; color:var(--text);}
+  .stat-label{font-family:'Tajawal',sans-serif; font-size:12px; color:var(--muted); margin-top:2px;}
+
+  .continue-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    margin-bottom:12px; box-shadow:var(--shadow); flex-wrap:wrap;
+  }
+  .continue-info{font-family:'Tajawal',sans-serif;}
+  .continue-label{font-size:12px; color:var(--muted); margin-bottom:3px;}
+  .continue-title{font-family:'Poppins',sans-serif; font-weight:600; font-size:16px; color:var(--text); direction:ltr; display:inline-block;}
+  .continue-progress-mini{width:120px; height:5px; background:var(--border); border-radius:99px; overflow:hidden; margin-top:8px;}
+  .continue-progress-mini-fill{height:100%; background:var(--primary);}
+
+  .achievements-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px;}
+  .achievement-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px;
+    display:flex; align-items:flex-start; gap:12px; box-shadow:var(--shadow); opacity:.45;
+  }
+  .achievement-card.unlocked{opacity:1; border-color:var(--primary);}
+  .ach-icon{font-size:26px; flex-shrink:0;}
+  .ach-name{font-family:'Tajawal',sans-serif; font-weight:700; font-size:14px; color:var(--text); margin-bottom:2px;}
+  .ach-desc{font-family:'Inter',sans-serif; font-size:11.5px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="#4F46E5"/>
+        <path d="M14 20c6-3 12-3 18 1v24c-6-4-12-4-18-1V20z" fill="white"/>
+        <path d="M50 20c-6-3-12-3-18 1v24c6-4 12-4 18-1V20z" fill="white" fill-opacity="0.85"/>
+      </svg>
+      StoryStep
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#stories">القصص</a>
+      <a href="#vocabulary">المفردات</a>
+      <a href="#" class="disabled">التمارين<span class="soon">قريباً</span></a>
+      <a href="#dashboard">التقدم</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+      </button>
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="فتح قائمة التنقل" aria-expanded="false">
+        <svg id="hamburgerIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" class="active">الرئيسية</a>
+    <a href="#stories">القصص</a>
+    <a href="#vocabulary">المفردات</a>
+    <a href="#" class="disabled">التمارين<span class="soon">قريباً</span></a>
+    <a href="#dashboard">التقدم</a>
+  </div>
+</nav>
+
+<div id="home"></div>
+<div class="hero">
+  <div class="hero-tag">Learn English. One Story at a Time.</div>
+  <h1>StoryStep — منصة تعلم الإنجليزية بالقصص</h1>
+  <h2>تعلّم الإنجليزية خطوة بخطوة</h2>
+  <p>عشرون قصة بسيطة بمستوى A1، مسموعة بصوت واضح ومترجمة للعربية الفصحى — اقرأ، استمع، وكرر حتى تثبت الكلمات في ذاكرتك.</p>
+  <div class="hero-actions">
+    <a href="#levels" class="btn btn-primary">ابدأ التعلم</a>
+    <a href="#stories" class="btn btn-ghost">تصفّح القصص</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="levels">
+    <div class="section-head">
+      <h3>اختر مستواك</h3>
+      <p>نبدأ بمستوى A1، وقريباً نضيف مستويات أعلى</p>
+    </div>
+    <div class="levels">
+      <div class="level-card active">
+        <div class="level-code">A1</div>
+        <div class="level-name">Beginner</div>
+        <span class="level-badge ready">متاح الآن — 20 قصة</span>
+      </div>
+      <div class="level-card">
+        <div class="level-code">A2</div>
+        <div class="level-name">Elementary</div>
+        <span class="level-badge soon">قريباً</span>
+      </div>
+      <div class="level-card">
+        <div class="level-code">B1</div>
+        <div class="level-name">Intermediate</div>
+        <span class="level-badge soon">قريباً</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="section-head">
+      <h3>قصص مستوى A1</h3>
+      <p>اضغط على أي قصة لتسمعها وتتابع الكلمات وهي تُقرأ</p>
+    </div>
+    <div class="stories-grid" id="storiesGrid"></div>
+  </section>
+  <section id="vocabulary">
+    <div class="section-head">
+      <h3>مفرداتي</h3>
+      <p>راجع كل الكلمات الجديدة من القصص، واحفظ الصعبة منها للمراجعة</p>
+    </div>
+    <div class="flash-cta">
+      <button class="btn btn-primary" id="openFlashcards">🎓 ابدأ بطاقات المراجعة</button>
+    </div>
+    <div class="vocab-tabs">
+      <button class="vtab active" data-tab="all">كل الكلمات</button>
+      <button class="vtab" data-tab="saved">المحفوظة</button>
+    </div>
+    <div class="vocab-page-grid" id="vocabPageGrid"></div>
+    <div class="vocab-empty" id="vocabEmpty" style="display:none;"></div>
+  </section>
+
+  <section id="dashboard">
+    <div class="section-head">
+      <h3>لوحة التقدم</h3>
+      <p id="welcomeMsg">أهلاً بعودتك 👋</p>
+    </div>
+
+    <div class="dash-progress-card">
+      <div class="dash-progress-top">
+        <span class="dash-progress-title">A1 · Beginner</span>
+        <span class="dash-progress-pct" id="dashPct">0%</span>
+      </div>
+      <div class="dash-progress-track"><div class="dash-progress-fill" id="dashProgressFill"></div></div>
+      <div class="dash-progress-sub" id="dashProgressSub">0 / 20 قصة مكتملة</div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="continue-card" id="continueCard"></div>
+
+    <div class="section-head" style="margin-top:40px;">
+      <h3>الإنجازات</h3>
+    </div>
+    <div class="achievements-grid" id="achievementsGrid"></div>
+  </section>
+</div>
+
+<div class="modal-overlay" id="fcOverlay">
+  <div class="flashcard-modal">
+    <button class="fc-close" id="fcClose">✕</button>
+    <div class="fc-progress" id="fcProgress">1 / 10</div>
+    <div class="fc-card" id="fcCard">
+      <div class="fc-word" id="fcWord">word</div>
+      <div class="fc-hint" id="fcHint">اضغط لرؤية المعنى</div>
+      <div class="fc-answer" id="fcAnswer">معنى</div>
+    </div>
+    <div class="fc-actions">
+      <button class="fc-again" id="fcAgain">أتدرب مرة أخرى 🔄</button>
+      <button class="fc-know" id="fcKnow">أعرفها ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="quizOverlay">
+  <div class="quiz-modal">
+    <button class="fc-close" id="quizClose">✕</button>
+    <div class="quiz-progress-label" id="quizProgressLabel">Question 1 / 4</div>
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+    <div id="quizBody">
+      <span class="quiz-type-badge" id="quizTypeBadge">اختيار متعدد</span>
+      <div class="quiz-question" id="quizQuestion">Question text</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <button class="quiz-next" id="quizNext">التالي ←</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div style="font-family:'Tajawal',sans-serif; color:var(--muted); font-size:14px;">نتيجتك</div>
+      <div class="score-big" id="quizScoreBig">8 / 10</div>
+      <div class="score-label" id="quizScoreLabel">80% — أحسنت!</div>
+      <div class="quiz-result-actions">
+        <button class="btn btn-ghost" id="quizRetry">إعادة المحاولة 🔄</button>
+        <button class="btn btn-primary" id="quizDone">تم ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">StoryStep</div>
+  <div class="foot-tag">Learn English. One Story at a Time.</div>
+  <div>اقرأ، استمع، وكرر — التكرار هو سر التعلّم. · © 2026 StoryStep</div>
+</footer>
+
+<script>
+const STORIES = [
+{
+  title:"The New School Day",
+  titleAr:"أول يوم في المدرسة",
+  en:"Leila is twelve years old. Today is her first day at a new school. She is nervous. She wears a blue dress and white shoes. Her mother walks with her to the school gate. At school, Leila meets a teacher. Her name is Miss Fatima. Miss Fatima is kind. She smiles at Leila. Welcome, she says. Sit here, next to Nour. Nour is a friendly girl. She says hello to Leila. They talk during break time. They eat cookies together. By the end of the day, Leila is happy. She has a new friend. When Leila comes home, her mother asks, How was school? Leila smiles and says, It was great! I made a new friend.",
+  ar:"ليلى تبلغ من العمر اثني عشر عامًا. اليوم هو يومها الأول في مدرسة جديدة. تشعر بالتوتر. ترتدي فستانًا أزرق وحذاءً أبيض. تمشي أمها معها إلى بوابة المدرسة. في المدرسة، تقابل ليلى معلمة اسمها الآنسة فاطمة. الآنسة فاطمة لطيفة. تبتسم لليلى وتقول: أهلًا بك، اجلسي هنا بجانب نور. نور فتاة ودودة، تحيي ليلى. يتحدثان أثناء وقت الاستراحة، ويأكلان الكعك معًا. وبنهاية اليوم، تكون ليلى سعيدة، فقد كسبت صديقة جديدة. حين تعود ليلى إلى المنزل، تسألها أمها: كيف كانت المدرسة؟ فتبتسم ليلى وتقول: كانت رائعة! لقد كوّنت صديقة جديدة.",
+  vocab:[{w:"nervous",ar:"\u0645\u062a\u0648\u062a\u0631\u0629",ex:"She is nervous on her first day."},{w:"teacher",ar:"\u0645\u0639\u0644\u0645\u0629",ex:"Miss Fatima is her new teacher."},{w:"friendly",ar:"\u0648\u062f\u0648\u062f/\u0648\u062f\u0648\u062f\u0629",ex:"Nour is a friendly girl."},{w:"break time",ar:"\u0648\u0642\u062a \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629",ex:"They talk during break time."},{w:"happy",ar:"\u0633\u0639\u064a\u062f/\u0633\u0639\u064a\u062f\u0629",ex:"Leila is happy at the end of the day."}],
+  quiz:[{"type": "mc", "q": "How does Leila feel on her first day?", "options": ["Nervous", "Angry", "Bored"], "correct": 0}, {"type": "tf", "q": "Nour is Leila's new teacher.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Leila ___ a new friend by the end of the day.", "options": ["made", "broke", "lost"], "correct": 0}, {"type": "mc", "q": "What is the teacher's name?", "options": ["Miss Fatima", "Miss Amira", "Miss Sara"], "correct": 0}]
+},
+{
+  title:"The Lost Key",
+  titleAr:"المفتاح الضائع",
+  en:"Yusuf lives with his family in a small house. One evening, he comes home from work. He looks for his key. It is not in his pocket. It is not in his bag. Yusuf is worried. He looks in his car. He looks near the door. No key. He calls his sister, Amira. Amira, I lost my key! Can you help me? he asks. Amira comes quickly. They look together. Suddenly, Amira finds the key. It is under a plant near the door. Here it is! she says. Yusuf is relieved. He thanks his sister. Next time, I will be more careful, he says.",
+  ar:"يعيش يوسف مع عائلته في منزل صغير. في إحدى الأمسيات، يعود من العمل ويبحث عن مفتاحه. لا يجده في جيبه، ولا في حقيبته. يشعر يوسف بالقلق. يبحث في سيارته، ويبحث بالقرب من الباب، لكنه لا يجد المفتاح. يتصل بأخته أميرة ويقول: أميرة، لقد أضعت مفتاحي! هل يمكنك مساعدتي؟ تأتي أميرة بسرعة، ويبحثان معًا. وفجأة، تجد أميرة المفتاح تحت نبتة قرب الباب. تقول: ها هو! يشعر يوسف بالارتياح، ويشكر أخته، ويقول: في المرة القادمة سأكون أكثر حرصًا.",
+  vocab:[{w:"worried",ar:"\u0642\u0644\u0642/\u0642\u0644\u0642\u0629",ex:"Yusuf is worried about his key."},{w:"pocket",ar:"\u062c\u064a\u0628",ex:"The key is not in his pocket."},{w:"suddenly",ar:"\u0641\u062c\u0623\u0629",ex:"Suddenly, Amira finds the key."},{w:"relieved",ar:"\u0645\u0631\u062a\u0627\u062d/\u0645\u0631\u062a\u0627\u062d\u0629",ex:"Yusuf is relieved after finding it."},{w:"careful",ar:"\u062d\u0630\u0631/\u062d\u0631\u064a\u0635",ex:"Next time, I will be more careful."}],
+  quiz:[{"type": "mc", "q": "Where does Amira find the key?", "options": ["Under a plant near the door", "In the car", "In his pocket"], "correct": 0}, {"type": "tf", "q": "Yusuf finds the key by himself.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Yusuf calls his ___ for help.", "options": ["sister", "brother", "friend"], "correct": 0}, {"type": "mc", "q": "What does Yusuf decide for next time?", "options": ["Be more careful", "Buy a new key", "Stay home"], "correct": 0}]
+},
+{
+  title:"A Trip to the Mountains",
+  titleAr:"رحلة إلى الجبال",
+  en:"Every summer, Rachid's family visits the mountains. This year, they drive for three hours. The road is long, but the view is beautiful. When they arrive, the air is fresh and cool. Rachid sees green trees and tall rocks. There is a small river with clear water. Rachid's father makes a fire. His mother prepares tea and bread. The family sits together and eats. They tell stories and laugh. In the afternoon, Rachid walks with his father. They see birds and small animals. Rachid takes photos with his phone. At night, the sky is full of stars. Rachid has never seen so many stars in the city. He feels calm and happy. He loves the mountains.",
+  ar:"في كل صيف، تزور عائلة رشيد الجبال. هذا العام، يقودون السيارة لمدة ثلاث ساعات. الطريق طويل، لكن المنظر جميل. عند وصولهم، يكون الهواء منعشًا وباردًا. يرى رشيد أشجارًا خضراء وصخورًا شاهقة. يوجد نهر صغير بمياه صافية. يشعل والد رشيد النار، وتُعِدّ أمه الشاي والخبز. تجلس العائلة معًا وتأكل، وتتبادل القصص والضحك. في فترة بعد الظهر، يتمشى رشيد مع والده، ويريان طيورًا وحيوانات صغيرة. يلتقط رشيد صورًا بهاتفه. وفي الليل، تمتلئ السماء بالنجوم. لم ير رشيد من قبل نجومًا بهذا العدد في المدينة. يشعر بالهدوء والسعادة، ويحب الجبال كثيرًا.",
+  vocab:[{w:"fresh",ar:"\u0645\u0646\u0639\u0634",ex:"The air is fresh and cool."},{w:"rocks",ar:"\u0635\u062e\u0648\u0631",ex:"He sees tall rocks."},{w:"river",ar:"\u0646\u0647\u0631",ex:"There is a small river."},{w:"stars",ar:"\u0646\u062c\u0648\u0645",ex:"The sky is full of stars."},{w:"calm",ar:"\u0647\u0627\u062f\u0626/\u0647\u0627\u062f\u0626\u0629",ex:"He feels calm and happy."}],
+  quiz:[{"type": "mc", "q": "How long does the family drive?", "options": ["Three hours", "One hour", "All day"], "correct": 0}, {"type": "tf", "q": "The river has dirty water.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Rachid's father makes a ___.", "options": ["fire", "cake", "phone call"], "correct": 0}, {"type": "mc", "q": "What does the family do at night?", "options": ["Watch the stars", "Go swimming", "Go home"], "correct": 0}]
+},
+{
+  title:"The Broken Phone",
+  titleAr:"الهاتف المكسور",
+  en:"Samira drops her phone. The screen breaks. She is very sad because she needs her phone for school and for talking to her family. Samira goes to a phone shop. The man in the shop looks at the phone. I can fix it, he says. It will take two days. Samira waits patiently. During these two days, she reads books instead of using her phone. She also talks more with her family at home. After two days, Samira gets her phone back. It works perfectly now. But she learned something important: life without a phone is not so bad. She decides to use her phone less and spend more time with people she loves.",
+  ar:"تُسقط سميرة هاتفها فتنكسر الشاشة. تشعر بحزن شديد لأنها تحتاج إلى هاتفها للمدرسة وللتحدث مع عائلتها. تذهب سميرة إلى محل للهواتف. ينظر الرجل في المحل إلى الهاتف ويقول: أستطيع إصلاحه، سيستغرق الأمر يومين. تنتظر سميرة بصبر. خلال هذين اليومين، تقرأ الكتب بدلًا من استخدام هاتفها، وتتحدث أكثر مع عائلتها في المنزل. بعد يومين، تستعيد سميرة هاتفها، ويعمل بشكل ممتاز الآن. لكنها تعلمت شيئًا مهمًا: الحياة بدون هاتف ليست سيئة إلى هذا الحد. تقرر أن تستخدم هاتفها أقل وتقضي وقتًا أطول مع من تحب.",
+  vocab:[{w:"drops",ar:"\u062a\u064f\u0633\u0642\u0637/\u064a\u064f\u0633\u0642\u0637",ex:"Samira drops her phone."},{w:"screen",ar:"\u0634\u0627\u0634\u0629",ex:"The screen breaks."},{w:"fix",ar:"\u064a\u064f\u0635\u0644\u062d",ex:"I can fix it, he says."},{w:"patiently",ar:"\u0628\u0635\u0628\u0631",ex:"Samira waits patiently."},{w:"important",ar:"\u0645\u0647\u0645",ex:"She learned something important."}],
+  quiz:[{"type": "mc", "q": "How many days does it take to fix the phone?", "options": ["Two days", "One day", "A week"], "correct": 0}, {"type": "tf", "q": "Samira uses her phone a lot while waiting.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Samira decides to use her phone ___.", "options": ["less", "more", "never"], "correct": 0}, {"type": "mc", "q": "What does Samira do instead of using her phone?", "options": ["Reads books", "Sleeps all day", "Watches TV"], "correct": 0}]
+},
+{
+  title:"Cooking with Grandma",
+  titleAr:"الطبخ مع الجدة",
+  en:"Every Friday, Nadia visits her grandmother. They cook together in the kitchen. Grandma teaches Nadia old family recipes. Today, they make couscous. Grandma shows Nadia how to wash the vegetables. She explains how to season the meat with spices. The kitchen smells wonderful. This recipe is from my mother, Grandma says. Now I teach it to you. Nadia listens carefully. She learns to be patient while cooking. She also learns that food connects generations of a family. After two hours, the couscous is ready. The whole family sits at the table. Everyone enjoys the delicious meal. Nadia feels proud. She helped make it. Thank you for teaching me, Grandma, Nadia says with a smile.",
+  ar:"في كل يوم جمعة، تزور نادية جدتها. يطبخان معًا في المطبخ، وتعلّم الجدة نادية وصفات العائلة القديمة. اليوم، يحضّران الكسكسي. تُري الجدة نادية كيف تغسل الخضروات، وتشرح لها كيف تُتبّل اللحم بالتوابل. تفوح من المطبخ رائحة رائعة. تقول الجدة: هذه الوصفة من أمي، والآن أعلّمها لك. تصغي نادية بانتباه، وتتعلم الصبر أثناء الطبخ، وتدرك أن الطعام يربط بين أجيال العائلة. بعد ساعتين، يكون الكسكسي جاهزًا. تجلس العائلة كلها على المائدة، ويستمتع الجميع بالوجبة اللذيذة. تشعر نادية بالفخر لأنها شاركت في إعداده. تقول نادية مبتسمة: شكرًا لأنك علّمتِني يا جدتي.",
+  vocab:[{w:"recipe",ar:"\u0648\u0635\u0641\u0629",ex:"This recipe is from my mother."},{w:"season",ar:"\u064a\u064f\u062a\u0628\u0651\u0644",ex:"She explains how to season the meat."},{w:"spices",ar:"\u062a\u0648\u0627\u0628\u0644",ex:"She uses spices to cook."},{w:"proud",ar:"\u0641\u062e\u0648\u0631/\u0641\u062e\u0648\u0631\u0629",ex:"Nadia feels proud."},{w:"generations",ar:"\u0623\u062c\u064a\u0627\u0644",ex:"Food connects generations of a family."}],
+  quiz:[{"type": "mc", "q": "What do Nadia and her grandmother cook?", "options": ["Couscous", "Pizza", "Soup"], "correct": 0}, {"type": "tf", "q": "The recipe is from Grandma's mother.", "options": ["True", "False"], "correct": 0}, {"type": "fill", "q": "Food connects ___ of a family.", "options": ["generations", "strangers", "teachers"], "correct": 0}, {"type": "mc", "q": "When does Nadia visit her grandmother?", "options": ["Every Friday", "Every Monday", "Every day"], "correct": 0}]
+},
+{
+  title:"The Job Interview",
+  titleAr:"مقابلة العمل",
+  en:"Hakim finishes university. He wants to find a job. He sees an advertisement for a position at a company. He decides to apply. Hakim prepares for the interview. He wears clean clothes. He practices answers to common questions. He arrives early on the day of the interview. A woman named Mrs. Salima interviews him. She asks, Why do you want this job? Hakim answers honestly. I want to learn new skills. I am ready to work hard. Mrs. Salima asks more questions. Hakim answers calmly, even when he is nervous. One week later, Hakim receives a call. Congratulations, says Mrs. Salima. You got the job! Hakim is very happy. His hard work and preparation paid off.",
+  ar:"ينهي حكيم دراسته الجامعية ويريد أن يجد عملًا. يرى إعلانًا عن وظيفة في إحدى الشركات، فيقرر التقديم. يستعد حكيم للمقابلة، يرتدي ملابس نظيفة، ويتدرب على الإجابة عن الأسئلة الشائعة، ويصل مبكرًا يوم المقابلة. تجري معه المقابلة سيدة تدعى السيدة سليمة، فتسأله: لماذا تريد هذه الوظيفة؟ يجيب حكيم بصدق: أريد أن أتعلم مهارات جديدة، وأنا مستعد للعمل بجد. تطرح السيدة سليمة المزيد من الأسئلة، ويجيب حكيم بهدوء رغم توتره. بعد أسبوع، يتلقى حكيم اتصالًا. تقول السيدة سليمة: مبروك، لقد حصلت على الوظيفة! يشعر حكيم بسعادة كبيرة، فقد أثمر جهده واستعداده.",
+  vocab:[{w:"advertisement",ar:"\u0625\u0639\u0644\u0627\u0646",ex:"He sees an advertisement for a job."},{w:"prepares",ar:"\u064a\u0633\u062a\u0639\u062f/\u064a\u062d\u0636\u0651\u0631",ex:"Hakim prepares for the interview."},{w:"honestly",ar:"\u0628\u0635\u062f\u0642",ex:"He answers honestly."},{w:"calmly",ar:"\u0628\u0647\u062f\u0648\u0621",ex:"He answers calmly."},{w:"congratulations",ar:"\u0645\u0628\u0631\u0648\u0643/\u062a\u0647\u0627\u0646\u064a\u0646\u0627",ex:"Congratulations, you got the job!"}],
+  quiz:[{"type": "mc", "q": "Who interviews Hakim?", "options": ["Mrs. Salima", "Mr. Ahmed", "Miss Fatima"], "correct": 0}, {"type": "tf", "q": "Hakim receives a call one week later.", "options": ["True", "False"], "correct": 0}, {"type": "fill", "q": "Hakim answers ___, even when he is nervous.", "options": ["calmly", "angrily", "slowly"], "correct": 0}, {"type": "mc", "q": "What does Hakim want from the job?", "options": ["To learn new skills", "To travel", "To meet friends"], "correct": 0}]
+},
+{
+  title:"The Rainy Day",
+  titleAr:"يوم ممطر",
+  en:"It is raining heavily. Widad wants to go outside, but her mother says, Not today. It is too dangerous. Widad is disappointed. She sits by the window and watches the rain fall. Then she has an idea. Mama, can we do something fun inside? she asks. Her mother smiles. Of course. Let's bake a cake! They go to the kitchen together. They mix flour, eggs, and sugar. Widad helps stir the mixture. The kitchen becomes warm and cozy. After one hour, the cake is ready. It smells sweet. Widad and her mother eat a piece together, watching the rain from the window. This was a perfect rainy day, Widad says happily.",
+  ar:"تهطل الأمطار بغزارة. تريد وداد الخروج، لكن أمها تقول: ليس اليوم، الأمر خطير جدًا. تشعر وداد بخيبة أمل، فتجلس بجانب النافذة وتراقب سقوط المطر. ثم تخطر لها فكرة، فتسأل: أمي، هل يمكننا فعل شيء ممتع في المنزل؟ تبتسم أمها وتقول: بالطبع، لنخبز كعكة! يذهبان معًا إلى المطبخ، ويخلطان الدقيق والبيض والسكر. تساعد وداد في التقليب، ويصبح المطبخ دافئًا ومريحًا. بعد ساعة، تكون الكعكة جاهزة وتفوح منها رائحة حلوة. تأكل وداد وأمها قطعة منها معًا، وهما تراقبان المطر من النافذة. تقول وداد بسعادة: كان هذا يومًا ممطرًا مثاليًا.",
+  vocab:[{w:"heavily",ar:"\u0628\u063a\u0632\u0627\u0631\u0629",ex:"It is raining heavily."},{w:"disappointed",ar:"\u062e\u0627\u0626\u0628\u0629 \u0627\u0644\u0623\u0645\u0644",ex:"Widad is disappointed."},{w:"mix",ar:"\u064a\u062e\u0644\u0637",ex:"They mix flour, eggs, and sugar."},{w:"cozy",ar:"\u0645\u0631\u064a\u062d/\u062f\u0627\u0641\u0626",ex:"The kitchen becomes warm and cozy."},{w:"perfect",ar:"\u0645\u062b\u0627\u0644\u064a/\u0645\u062b\u0627\u0644\u064a\u0629",ex:"This was a perfect rainy day."}],
+  quiz:[{"type": "mc", "q": "What do Widad and her mother do together?", "options": ["Bake a cake", "Go to the park", "Watch a movie"], "correct": 0}, {"type": "tf", "q": "Widad's mother lets her go outside.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "They mix flour, eggs, and ___.", "options": ["sugar", "salt", "water"], "correct": 0}, {"type": "mc", "q": "Where do they watch the rain from?", "options": ["The window", "The garden", "The roof"], "correct": 0}]
+},
+{
+  title:"The Football Match",
+  titleAr:"مباراة كرة القدم",
+  en:"Bilal loves football. Every Sunday, he plays with his friends in the park. Today is an important match. Their team plays against another neighborhood. Bilal is nervous but excited. He wears his favorite red shirt. His friends encourage him. You can do it, Bilal! they say. The match begins. Both teams play well. In the first half, no one scores. Bilal runs fast and passes the ball to his friend. In the second half, Bilal gets the ball near the goal. He kicks it hard. The ball goes into the net! Goal! Everyone celebrates. Bilal's team wins the match. They are all happy and tired. They hug each other and laugh. That was the best game ever, Bilal says.",
+  ar:"يحب بلال كرة القدم كثيرًا. في كل يوم أحد، يلعب مع أصدقائه في الحديقة. اليوم هناك مباراة مهمة؛ يلعب فريقهم ضد حي آخر. يشعر بلال بالتوتر والحماس معًا، ويرتدي قميصه الأحمر المفضل. يشجعه أصدقاؤه قائلين: تستطيع يا بلال! تبدأ المباراة، ويلعب الفريقان بشكل جيد. في الشوط الأول، لا يسجل أحد. يجري بلال بسرعة ويمرر الكرة لصديقه. في الشوط الثاني، تصل الكرة إلى بلال قرب المرمى، فيسددها بقوة، وتدخل الكرة الشباك! هدف! يحتفل الجميع، ويفوز فريق بلال بالمباراة. يشعرون جميعًا بالسعادة والتعب، يتعانقون ويضحكون. يقول بلال: كانت هذه أفضل مباراة في حياتي.",
+  vocab:[{w:"encourage",ar:"\u064a\u0634\u062c\u0651\u0639",ex:"His friends encourage him."},{w:"score",ar:"\u064a\u0633\u062c\u0651\u0644",ex:"No one scores in the first half."},{w:"goal",ar:"\u0647\u062f\u0641",ex:"The ball goes into the net! Goal!"},{w:"celebrate",ar:"\u064a\u062d\u062a\u0641\u0644",ex:"Everyone celebrates."},{w:"tired",ar:"\u0645\u062a\u0639\u0628/\u0645\u062a\u0639\u0628\u0629",ex:"They are all happy and tired."}],
+  quiz:[{"type": "mc", "q": "In which half does Bilal score the goal?", "options": ["The second half", "The first half", "Extra time"], "correct": 0}, {"type": "tf", "q": "Bilal's team loses the match.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Bilal wears his favorite ___ shirt.", "options": ["red", "blue", "green"], "correct": 0}, {"type": "mc", "q": "Who does Bilal pass the ball to?", "options": ["His friend", "His father", "The coach"], "correct": 0}]
+},
+{
+  title:"The Sick Grandfather",
+  titleAr:"الجد المريض",
+  en:"Nassim's grandfather is sick. He stays in bed for many days. Nassim is worried about him. Every day after school, Nassim visits his grandfather. He brings him tea and fruit. He sits next to the bed and talks to him. Tell me a story, Grandpa, Nassim says. His grandfather smiles weakly and tells old stories about his childhood. Nassim listens carefully. These moments make his grandfather happy. One day, the doctor visits. You are getting better, the doctor says to the grandfather. Everyone in the family is relieved. Slowly, the grandfather recovers. He can walk again. Nassim is very happy. He learns that spending time with family, even small moments, is very important.",
+  ar:"جد نسيم مريض، ويبقى في الفراش عدة أيام. يشعر نسيم بالقلق عليه. في كل يوم بعد المدرسة، يزور نسيم جده، يحضر له الشاي والفاكهة، ويجلس بجانب سريره ويتحدث معه. يقول نسيم: احكِ لي قصة يا جدي. يبتسم جده بضعف ويحكي له قصصًا قديمة عن طفولته. يستمع نسيم بانتباه، وهذه اللحظات تُسعد جده. في أحد الأيام، يزور الطبيب المنزل ويقول للجد: حالتك تتحسن. يشعر الجميع في العائلة بالارتياح. وبالتدريج، يتعافى الجد ويستطيع المشي مرة أخرى. يشعر نسيم بسعادة كبيرة، ويتعلم أن قضاء الوقت مع العائلة، حتى في اللحظات الصغيرة، أمر مهم جدًا.",
+  vocab:[{w:"sick",ar:"\u0645\u0631\u064a\u0636",ex:"Nassim's grandfather is sick."},{w:"visits",ar:"\u064a\u0632\u0648\u0631",ex:"Nassim visits his grandfather every day."},{w:"weakly",ar:"\u0628\u0636\u0639\u0641",ex:"His grandfather smiles weakly."},{w:"childhood",ar:"\u0637\u0641\u0648\u0644\u0629",ex:"He tells stories about his childhood."},{w:"recovers",ar:"\u064a\u062a\u0639\u0627\u0641\u0649",ex:"Slowly, the grandfather recovers."}],
+  quiz:[{"type": "mc", "q": "What does Nassim bring his grandfather?", "options": ["Tea and fruit", "Books and toys", "Money"], "correct": 0}, {"type": "tf", "q": "The grandfather never gets better.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Nassim asks his grandfather to tell him a ___.", "options": ["story", "joke", "song"], "correct": 0}, {"type": "mc", "q": "Who visits to check on the grandfather's health?", "options": ["The doctor", "The teacher", "The neighbor"], "correct": 0}]
+},
+{
+  title:"Learning to Swim",
+  titleAr:"تعلم السباحة",
+  en:"Meriem is afraid of water. She has never learned to swim. This summer, she decides to change that. She goes to the swimming pool with an instructor named Mr. Karim. Don't worry, he says. We will start slowly. First, Meriem learns to float. She is scared, but Mr. Karim holds her gently. After a few lessons, she feels more comfortable in the water. Week by week, Meriem improves. She learns to kick her legs and move her arms. One day, she swims across the pool alone, without help! I did it! she shouts happily. Mr. Karim smiles. You worked hard. I'm proud of you. Meriem is no longer afraid of water. She swims every weekend now.",
+  ar:"تخاف مريم من الماء، ولم تتعلم السباحة من قبل. في هذا الصيف، تقرر أن تغيّر ذلك. تذهب إلى المسبح مع مدرب يُدعى السيد كريم. يقول لها: لا تقلقي، سنبدأ ببطء. أولًا، تتعلم مريم كيف تطفو. تشعر بالخوف، لكن السيد كريم يمسكها برفق. بعد بضعة دروس، تشعر بارتياح أكبر في الماء. أسبوعًا بعد أسبوع، تتحسن مريم، وتتعلم كيف تحرك ساقيها وذراعيها. وذات يوم، تسبح عبر المسبح وحدها بلا مساعدة! تصرخ بسعادة: لقد فعلتها! يبتسم السيد كريم ويقول: لقد عملتِ بجد، وأنا فخور بك. لم تعد مريم تخاف من الماء، وتسبح الآن كل عطلة أسبوعية.",
+  vocab:[{w:"afraid",ar:"\u062e\u0627\u0626\u0641/\u062e\u0627\u0626\u0641\u0629",ex:"Meriem is afraid of water."},{w:"float",ar:"\u064a\u0637\u0641\u0648",ex:"First, Meriem learns to float."},{w:"gently",ar:"\u0628\u0631\u0641\u0642",ex:"Mr. Karim holds her gently."},{w:"improve",ar:"\u064a\u062a\u062d\u0633\u0651\u0646",ex:"Week by week, Meriem improves."},{w:"alone",ar:"\u0648\u062d\u062f\u0647/\u0648\u062d\u062f\u0647\u0627",ex:"She swims across the pool alone."}],
+  quiz:[{"type": "mc", "q": "Who teaches Meriem to swim?", "options": ["Mr. Karim", "Her father", "Her brother"], "correct": 0}, {"type": "tf", "q": "Meriem swims across the pool alone by the end.", "options": ["True", "False"], "correct": 0}, {"type": "fill", "q": "First, Meriem learns to ___.", "options": ["float", "dive", "run"], "correct": 0}, {"type": "mc", "q": "How does Meriem feel about water at the end?", "options": ["No longer afraid", "Still very afraid", "Angry"], "correct": 0}]
+},
+{
+  title:"The Birthday Surprise",
+  titleAr:"مفاجأة عيد الميلاد",
+  en:"It is Yasmin's birthday. She thinks nobody remembers. Her friends are busy, and her family seems to forget. Yasmin feels a little sad. In the evening, her mother says, Yasmin, can you come to the living room? Yasmin walks in slowly. Suddenly, the lights turn on. Surprise! everyone shouts. Her family and friends are all there. There is a big cake with candles. Colorful balloons decorate the room. Yasmin cannot believe her eyes. We didn't forget, her best friend says. We were planning this all week! Yasmin laughs and almost cries with happiness. She blows out the candles and makes a wish. This is the best birthday she has ever had.",
+  ar:"إنه عيد ميلاد ياسمين. تظن أن لا أحد يتذكر، فأصدقاؤها مشغولون، وعائلتها تبدو وكأنها نسيت. تشعر ياسمين بحزن خفيف. في المساء، تقول لها أمها: ياسمين، هل يمكنك القدوم إلى الصالة؟ تدخل ياسمين ببطء، وفجأة تُضاء الأنوار. يصيح الجميع: مفاجأة! عائلتها وأصدقاؤها كلهم هناك، وهناك كعكة كبيرة بالشموع، وبالونات ملونة تزين الغرفة. لا تصدق ياسمين عينيها. تقول صديقتها المقربة: لم ننسَ، كنا نخطط لهذا طوال الأسبوع! تضحك ياسمين وتكاد تبكي من الفرح، تُطفئ الشموع وتتمنى أمنية. هذا أجمل عيد ميلاد عاشته في حياتها.",
+  vocab:[{w:"remembers",ar:"\u064a\u062a\u0630\u0643\u0651\u0631",ex:"She thinks nobody remembers."},{w:"surprise",ar:"\u0645\u0641\u0627\u062c\u0623\u0629",ex:"Surprise! everyone shouts."},{w:"candles",ar:"\u0634\u0645\u0648\u0639",ex:"There is a big cake with candles."},{w:"believe",ar:"\u064a\u0635\u062f\u0651\u0642",ex:"Yasmin cannot believe her eyes."},{w:"wish",ar:"\u0623\u0645\u0646\u064a\u0629",ex:"She makes a wish."}],
+  quiz:[{"type": "mc", "q": "Why is Yasmin sad at first?", "options": ["She thinks everyone forgot her birthday", "She lost her gift", "She is sick"], "correct": 0}, {"type": "tf", "q": "Her friends and family planned a surprise party.", "options": ["True", "False"], "correct": 0}, {"type": "fill", "q": "Yasmin blows out the ___ and makes a wish.", "options": ["candles", "balloons", "lights"], "correct": 0}, {"type": "mc", "q": "How long did they plan the surprise?", "options": ["All week", "One day", "One month"], "correct": 0}]
+},
+{
+  title:"The Farmer's Morning",
+  titleAr:"صباح الفلاح",
+  en:"Mr. Larbi is a farmer. Every morning, he wakes up before the sun rises. He feeds his chickens and cows. He checks his vegetables in the field. His daughter, Houria, helps him during the summer holidays. She wakes up early too. Together, they water the plants and collect eggs from the chickens. Farming is hard work, Mr. Larbi tells Houria. But it gives us food and makes us strong. Houria learns many things: how to plant seeds, how to take care of animals, and how to be patient because plants take time to grow. At the end of the day, they sit together and watch the sunset. Houria feels proud of the work they did together.",
+  ar:"السيد العربي فلاح. في كل صباح، يستيقظ قبل شروق الشمس، يطعم دجاجه وأبقاره، ويتفقد الخضروات في حقله. تساعده ابنته حورية خلال العطلة الصيفية، وتستيقظ مبكرًا هي الأخرى. يسقيان النباتات معًا ويجمعان البيض من الدجاج. يقول السيد العربي لحورية: الفلاحة عمل شاق، لكنها تمنحنا الطعام وتقوّينا. تتعلم حورية أشياء كثيرة: كيف تزرع البذور، وكيف تعتني بالحيوانات، وكيف تكون صبورة لأن النباتات تحتاج وقتًا لتنمو. في نهاية اليوم، يجلسان معًا ويشاهدان غروب الشمس. تشعر حورية بالفخر بالعمل الذي أنجزاه معًا.",
+  vocab:[{w:"farmer",ar:"\u0641\u0644\u0627\u062d",ex:"Mr. Larbi is a farmer."},{w:"feeds",ar:"\u064a\u064f\u0637\u0639\u0645",ex:"He feeds his chickens and cows."},{w:"field",ar:"\u062d\u0642\u0644",ex:"He checks his vegetables in the field."},{w:"patient",ar:"\u0635\u0628\u0648\u0631",ex:"How to be patient because plants take time."},{w:"sunset",ar:"\u063a\u0631\u0648\u0628 \u0627\u0644\u0634\u0645\u0633",ex:"They watch the sunset."}],
+  quiz:[{"type": "mc", "q": "What does Mr. Larbi do before sunrise?", "options": ["Wakes up", "Sleeps", "Goes to school"], "correct": 0}, {"type": "tf", "q": "Houria helps her father during the summer holidays.", "options": ["True", "False"], "correct": 0}, {"type": "fill", "q": "Farming gives us food and makes us ___.", "options": ["strong", "tired", "rich"], "correct": 0}, {"type": "mc", "q": "What do they do at the end of the day?", "options": ["Watch the sunset", "Go to the market", "Sleep early"], "correct": 0}]
+},
+{
+  title:"The City Bus",
+  titleAr:"حافلة المدينة",
+  en:"Every morning, Farid takes the bus to work. The bus is often crowded. Today, there are no empty seats. An old woman gets on the bus. She looks tired. Farid stands up quickly. Please, sit here, he says with a smile. The woman thanks him. You are very kind, young man. During the bus ride, Farid notices other people helping too. A young girl helps a blind man find a seat. A boy carries bags for his mother. Farid smiles. He realizes that small acts of kindness make the city a better place. When he gets off the bus, he feels good about his day, even though he was standing the whole time.",
+  ar:"في كل صباح، يستقل فريد الحافلة للذهاب إلى العمل. غالبًا ما تكون الحافلة مزدحمة، واليوم لا يوجد أي مقعد فارغ. تصعد امرأة مسنة إلى الحافلة وتبدو متعبة. يقف فريد بسرعة ويقول مبتسمًا: تفضلي، اجلسي هنا. تشكره المرأة وتقول: أنت لطيف جدًا يا فتى. خلال الرحلة، يلاحظ فريد أن أشخاصًا آخرين يساعدون أيضًا؛ فتاة صغيرة تساعد رجلًا كفيفًا في إيجاد مقعد، وصبي يحمل الأكياس عن أمه. يبتسم فريد، مدركًا أن أعمال اللطف الصغيرة تجعل المدينة مكانًا أفضل. وحين ينزل من الحافلة، يشعر بالرضا عن يومه رغم أنه ظل واقفًا طوال الطريق.",
+  vocab:[{w:"crowded",ar:"\u0645\u0632\u062f\u062d\u0645",ex:"The bus is often crowded."},{w:"stands up",ar:"\u064a\u0642\u0641",ex:"Farid stands up quickly."},{w:"kind",ar:"\u0644\u0637\u064a\u0641/\u0644\u0637\u064a\u0641\u0629",ex:"You are very kind, young man."},{w:"notices",ar:"\u064a\u0644\u0627\u062d\u0638",ex:"Farid notices other people helping."},{w:"realizes",ar:"\u064a\u064f\u062f\u0631\u0643",ex:"He realizes kindness makes the city better."}],
+  quiz:[{"type": "mc", "q": "Who does Farid give his seat to?", "options": ["An old woman", "A child", "A police officer"], "correct": 0}, {"type": "tf", "q": "Farid is the only person who helps others on the bus.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Farid stands the whole ___.", "options": ["way", "night", "week"], "correct": 0}, {"type": "mc", "q": "What does Farid realize by the end?", "options": ["Small acts of kindness matter", "Buses are too crowded", "He should drive instead"], "correct": 0}]
+},
+{
+  title:"The Missing Homework",
+  titleAr:"الفروض الضائعة",
+  en:"Anis has a problem. He cannot find his homework. He looks in his bag. He looks on his desk. It is not there. He remembers now. Yesterday, he did his homework on the kitchen table. Maybe his little brother touched it. Anis asks his brother, Malik. Did you see my homework? Malik looks scared. I'm sorry. I drew pictures on it, he confesses. Anis is upset, but he takes a deep breath. It's okay, Malik. Next time, ask me before you touch my things. Anis quickly rewrites his homework before school. He is a little late, but he finishes it. His teacher understands when he explains what happened. That night, Anis puts his homework in a safe folder.",
+  ar:"يواجه أنيس مشكلة؛ لا يستطيع إيجاد واجباته المدرسية. يبحث في حقيبته، وعلى مكتبه، لكنه لا يجدها. يتذكر أنه أنجز الواجب أمس على طاولة المطبخ، ولعل أخاه الصغير قد لمسه. يسأل أنيس أخاه مالك: هل رأيت واجبي؟ يبدو مالك خائفًا ويعترف: أنا آسف، لقد رسمت عليه صورًا. يشعر أنيس بالانزعاج، لكنه يأخذ نفسًا عميقًا ويقول: لا بأس يا مالك، لكن في المرة القادمة اسألني قبل أن تلمس أغراضي. يعيد أنيس كتابة واجبه بسرعة قبل الذهاب إلى المدرسة. يتأخر قليلًا لكنه ينهيه، وتتفهم معلمته حين يشرح لها ما حدث. في تلك الليلة، يضع أنيس واجباته في ملف آمن.",
+  vocab:[{w:"homework",ar:"\u0648\u0627\u062c\u0628 \u0645\u062f\u0631\u0633\u064a",ex:"Anis cannot find his homework."},{w:"confesses",ar:"\u064a\u0639\u062a\u0631\u0641",ex:"I drew pictures on it, he confesses."},{w:"upset",ar:"\u0645\u0646\u0632\u0639\u062c/\u0645\u0646\u0632\u0639\u062c\u0629",ex:"Anis is upset."},{w:"rewrites",ar:"\u064a\u0639\u064a\u062f \u0643\u062a\u0627\u0628\u0629",ex:"Anis quickly rewrites his homework."},{w:"safe",ar:"\u0622\u0645\u0646",ex:"He puts his homework in a safe folder."}],
+  quiz:[{"type": "mc", "q": "Who draws pictures on Anis's homework?", "options": ["His little brother", "His teacher", "His friend"], "correct": 0}, {"type": "tf", "q": "Anis never finishes his homework.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Anis takes a deep ___ before responding.", "options": ["breath", "nap", "walk"], "correct": 0}, {"type": "mc", "q": "Where does Anis keep his homework at the end?", "options": ["A safe folder", "His pocket", "The kitchen table"], "correct": 0}]
+},
+{
+  title:"The Garden Project",
+  titleAr:"مشروع الحديقة",
+  en:"Chaima's school starts a garden project. Every student gets a small piece of land to plant something. Chaima decides to plant tomatoes. She doesn't know much about gardening, so she asks her father for help. First, we prepare the soil, her father explains. Then we plant the seeds and water them every day. Chaima follows his advice. Every day after school, she visits her small garden. She waters the plants and removes weeds. Weeks pass. Small green leaves appear. Chaima is excited. She takes care of her plant with love. After two months, the tomatoes are ready. They are red and juicy. Chaima brings them home. Her family cooks a salad with her tomatoes. You grew this yourself, her mother says proudly. Chaima feels amazing.",
+  ar:"تبدأ مدرسة شيماء مشروعًا للحدائق، ويحصل كل تلميذ على قطعة أرض صغيرة ليزرع فيها شيئًا. تقرر شيماء أن تزرع الطماطم، وبما أنها لا تعرف الكثير عن البستنة، تطلب مساعدة والدها. يشرح لها والدها: أولًا نجهّز التربة، ثم نزرع البذور ونسقيها كل يوم. تتبع شيماء نصيحته، فتزور حديقتها الصغيرة كل يوم بعد المدرسة، تسقي النباتات وتزيل الأعشاب الضارة. تمر الأسابيع، وتظهر أوراق خضراء صغيرة، فتشعر شيماء بالحماس وتعتني بنبتتها بحب. بعد شهرين، تصبح الطماطم جاهزة، حمراء ومليئة بالعصير. تُحضرها شيماء إلى المنزل، وتطبخ عائلتها سلطة بطماطمها. تقول أمها بفخر: أنتِ من زرعتِ هذا بنفسك. تشعر شيماء بشعور رائع.",
+  vocab:[{w:"soil",ar:"\u062a\u0631\u0628\u0629",ex:"First, we prepare the soil."},{w:"plant",ar:"\u064a\u0632\u0631\u0639",ex:"She decides to plant tomatoes."},{w:"weeds",ar:"\u0623\u0639\u0634\u0627\u0628 \u0636\u0627\u0631\u0629",ex:"She removes weeds."},{w:"excited",ar:"\u0645\u062a\u062d\u0645\u0633/\u0645\u062a\u062d\u0645\u0633\u0629",ex:"Chaima is excited."},{w:"proudly",ar:"\u0628\u0641\u062e\u0631",ex:"You grew this yourself, her mother says proudly."}],
+  quiz:[{"type": "mc", "q": "What does Chaima decide to plant?", "options": ["Tomatoes", "Carrots", "Flowers"], "correct": 0}, {"type": "tf", "q": "Chaima grows her plant without any help.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Chaima removes ___ from her garden.", "options": ["weeds", "rocks", "leaves"], "correct": 0}, {"type": "mc", "q": "How long does it take for the tomatoes to be ready?", "options": ["Two months", "One week", "One year"], "correct": 0}]
+},
+{
+  title:"A Letter to a Friend",
+  titleAr:"رسالة لصديقة",
+  en:"Salma moved to a new city. She misses her best friend, Dounia, who lives far away. Salma decides to write her a letter. Dear Dounia, she writes. I miss you so much. My new city is nice, but different. I made one new friend, but nobody is like you. She writes about her new school, her new house, and her new neighborhood. She also asks Dounia about her life back home. Salma puts the letter in an envelope and sends it by mail. Two weeks later, she receives a reply. Dounia writes back with funny stories and kind words. Salma reads the letter many times. She smiles. The girls continue writing letters every month. Distance cannot break their friendship.",
+  ar:"انتقلت سلمى إلى مدينة جديدة، وتشتاق إلى صديقتها المقربة دنيا التي تعيش بعيدًا. تقرر سلمى أن تكتب لها رسالة: عزيزتي دنيا، أشتاق إليك كثيرًا. مدينتي الجديدة جميلة لكنها مختلفة. كوّنت صديقة جديدة واحدة، لكن لا أحد يشبهك. تكتب عن مدرستها الجديدة، ومنزلها الجديد، وحيّها الجديد، وتسأل دنيا أيضًا عن حياتها هناك. تضع سلمى الرسالة في ظرف وترسلها بالبريد. بعد أسبوعين، تصلها إجابة؛ تكتب لها دنيا بقصص طريفة وكلمات لطيفة. تقرأ سلمى الرسالة مرات عديدة وتبتسم. تستمر الفتاتان في تبادل الرسائل كل شهر، فالمسافة لا تستطيع أن تكسر صداقتهما.",
+  vocab:[{w:"misses",ar:"\u064a\u0634\u062a\u0627\u0642",ex:"Salma misses her best friend."},{w:"envelope",ar:"\u0638\u0631\u0641",ex:"She puts the letter in an envelope."},{w:"reply",ar:"\u0631\u062f",ex:"She receives a reply."},{w:"distance",ar:"\u0645\u0633\u0627\u0641\u0629",ex:"Distance cannot break their friendship."},{w:"friendship",ar:"\u0635\u062f\u0627\u0642\u0629",ex:"Their friendship stays strong."}],
+  quiz:[{"type": "mc", "q": "Why does Salma write a letter?", "options": ["She misses her best friend", "She needs help with homework", "She is angry"], "correct": 0}, {"type": "tf", "q": "Dounia never replies to Salma's letter.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Salma puts the letter in an ___.", "options": ["envelope", "box", "bag"], "correct": 0}, {"type": "mc", "q": "How often do the girls write letters?", "options": ["Every month", "Every day", "Once a year"], "correct": 0}]
+},
+{
+  title:"The Power Outage",
+  titleAr:"انقطاع الكهرباء",
+  en:"One evening, the electricity suddenly goes out. The whole neighborhood is dark. Ilyas and his family sit in the living room, confused. Don't worry, Ilyas's father says. Let's light some candles. The family lights several candles. The room becomes warm and golden. Without television or phones, they don't know what to do at first. Then Ilyas's mother suggests, Let's tell stories. Everyone shares a story. Ilyas tells a funny story about school. His sister tells a scary story. They laugh together and enjoy each other's company. Hours pass quickly. When the electricity finally comes back, nobody rushes to turn on the television. They realize that this simple evening, without technology, was one of their favorite nights together.",
+  ar:"في إحدى الأمسيات، ينقطع التيار الكهربائي فجأة، ويصبح الحي كله مظلمًا. يجلس إلياس وعائلته في الصالة في حيرة. يقول والد إلياس: لا تقلقوا، لنشعل بعض الشموع. تُشعل العائلة عدة شموع، فتصبح الغرفة دافئة وذهبية اللون. بدون تلفاز أو هواتف، لا يعرفون في البداية ماذا يفعلون. ثم تقترح والدة إلياس: لنتبادل الحكايات. يشارك كل فرد بقصة؛ يحكي إلياس قصة مضحكة عن المدرسة، وتحكي أخته قصة مخيفة. يضحكون معًا ويستمتعون برفقة بعضهم البعض. تمر الساعات بسرعة، وحين تعود الكهرباء أخيرًا، لا يسارع أحد لتشغيل التلفاز. يدركون أن هذه الأمسية البسيطة، بلا تكنولوجيا، كانت من أجمل لياليهم معًا.",
+  vocab:[{w:"electricity",ar:"\u0643\u0647\u0631\u0628\u0627\u0621",ex:"The electricity suddenly goes out."},{w:"confused",ar:"\u0645\u062d\u062a\u0627\u0631/\u0645\u062d\u062a\u0627\u0631\u0629",ex:"The family sits confused."},{w:"suggests",ar:"\u064a\u0642\u062a\u0631\u062d",ex:"His mother suggests telling stories."},{w:"technology",ar:"\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627",ex:"This evening was simple, without technology."},{w:"favorite",ar:"\u0645\u0641\u0636\u0644",ex:"One of their favorite nights together."}],
+  quiz:[{"type": "mc", "q": "What does the family do during the power outage?", "options": ["Tell stories by candlelight", "Watch TV", "Go to sleep immediately"], "correct": 0}, {"type": "tf", "q": "The family rushes to turn on the TV when electricity returns.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "The family lights several ___.", "options": ["candles", "lamps", "phones"], "correct": 0}, {"type": "mc", "q": "How does the family feel about that evening?", "options": ["It was one of their favorite nights", "It was boring", "It was scary"], "correct": 0}]
+},
+{
+  title:"Starting a Small Business",
+  titleAr:"بداية مشروع صغير",
+  en:"Rania loves baking cakes. Her friends always say, Your cakes are the best! One day, Rania has an idea: Why not sell my cakes? She talks to her mother about the idea. Her mother supports her. It's a great idea, but you need a plan, she says. Rania starts small. She bakes cakes for family events. She takes photos and shares them online. Slowly, people start ordering cakes from her. At first, it is difficult. Rania balances her studies and her small business. She learns about pricing, ingredients, and customer service. After six months, Rania has many regular customers. She saves money and buys a better oven. I am proud of you, her mother says. Rania smiles. Her hobby became a real business.",
+  ar:"تحب رانية خَبز الكعك كثيرًا، ودائمًا ما يقول أصدقاؤها: كعكك هو الأفضل! في أحد الأيام، تخطر لرانية فكرة: لماذا لا أبيع كعكي؟ تتحدث مع أمها عن الفكرة، فتدعمها أمها وتقول: إنها فكرة رائعة، لكنك تحتاجين إلى خطة. تبدأ رانية بشكل بسيط، فتخبز الكعك لمناسبات العائلة، وتلتقط صورًا وتشاركها عبر الإنترنت. وبالتدريج، يبدأ الناس بطلب الكعك منها. في البداية يكون الأمر صعبًا، إذ توازن رانية بين دراستها ومشروعها الصغير، وتتعلم عن التسعير والمكونات وخدمة الزبائن. بعد ستة أشهر، يصبح لدى رانية زبائن دائمون كثر، فتدّخر المال وتشتري فرنًا أفضل. تقول أمها: أنا فخورة بك. تبتسم رانية؛ فقد أصبحت هوايتها مشروعًا حقيقيًا.",
+  vocab:[{w:"bakes",ar:"\u062a\u062e\u0628\u0632",ex:"Rania bakes cakes for family events."},{w:"supports",ar:"\u064a\u062f\u0639\u0645",ex:"Her mother supports her."},{w:"pricing",ar:"\u0627\u0644\u062a\u0633\u0639\u064a\u0631",ex:"She learns about pricing."},{w:"customers",ar:"\u0632\u0628\u0627\u0626\u0646",ex:"Rania has many regular customers."},{w:"hobby",ar:"\u0647\u0648\u0627\u064a\u0629",ex:"Her hobby became a real business."}],
+  quiz:[{"type": "mc", "q": "What does Rania bake?", "options": ["Cakes", "Bread", "Cookies"], "correct": 0}, {"type": "tf", "q": "Rania's mother does not support her idea.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Rania saves money and buys a better ___.", "options": ["oven", "car", "phone"], "correct": 0}, {"type": "mc", "q": "What else does Rania learn about?", "options": ["Pricing and customer service", "Painting", "Driving"], "correct": 0}]
+},
+{
+  title:"The Kind Stranger",
+  titleAr:"الغريب الطيب",
+  en:"Othman is walking home late at night. Suddenly, it starts to rain heavily. He has no umbrella. He gets very wet. A car stops next to him. A stranger opens the window. Do you need a ride? the man asks. It's dangerous to walk in this weather. Othman hesitates, but the man seems kind. Thank you, Othman says, and gets in the car. During the ride, they talk. The stranger's name is Mr. Fares. He is a teacher who lives nearby. He drives Othman all the way home. Thank you so much, Othman says when he arrives. No problem, Mr. Fares replies. Someone helped me once too. Now it's my turn to help others. Othman never forgets this act of kindness.",
+  ar:"يمشي عثمان عائدًا إلى منزله متأخرًا في الليل، وفجأة تبدأ الأمطار بالهطول بغزارة. ليس معه مظلة، فيبتل تمامًا. تتوقف سيارة بجانبه، ويفتح شخص غريب النافذة ويسأل: هل تحتاج إلى توصيلة؟ من الخطر المشي في هذا الطقس. يتردد عثمان، لكن الرجل يبدو طيبًا. يقول عثمان: شكرًا لك، ويركب السيارة. خلال الطريق، يتحدثان؛ اسم الرجل الغريب السيد فارس، وهو معلم يسكن قريبًا. يوصل عثمان إلى باب منزله. حين يصل، يقول عثمان: شكرًا جزيلًا لك. يجيب السيد فارس: لا مشكلة، فقد ساعدني أحدهم مرة أيضًا، والآن جاء دوري لمساعدة الآخرين. لا ينسى عثمان أبدًا هذا العمل الطيب.",
+  vocab:[{w:"stranger",ar:"\u063a\u0631\u064a\u0628",ex:"A stranger opens the window."},{w:"hesitates",ar:"\u064a\u062a\u0631\u062f\u062f",ex:"Othman hesitates."},{w:"nearby",ar:"\u0642\u0631\u064a\u0628",ex:"He is a teacher who lives nearby."},{w:"kindness",ar:"\u0644\u0637\u0641",ex:"Othman never forgets this act of kindness."},{w:"dangerous",ar:"\u062e\u0637\u064a\u0631",ex:"It's dangerous to walk in this weather."}],
+  quiz:[{"type": "mc", "q": "How does Mr. Fares help Othman?", "options": ["Gives him a ride home", "Lends him money", "Fixes his umbrella"], "correct": 0}, {"type": "tf", "q": "Mr. Fares is a doctor.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "It's ___ to walk in this weather.", "options": ["dangerous", "fun", "easy"], "correct": 0}, {"type": "mc", "q": "Why does Mr. Fares help Othman?", "options": ["Someone helped him once too", "He needs money", "He is bored"], "correct": 0}]
+},
+{
+  title:"Learning a New Skill",
+  titleAr:"تعلم مهارة جديدة",
+  en:"Imane wants to learn something new. She has no money for expensive classes, but she has a phone with internet. She searches online and finds free video lessons about graphic design. Every evening, after her chores, she watches one lesson. At first, it is difficult. She doesn't understand many things. But she doesn't give up. She practices every day, even for just thirty minutes. After a few weeks, Imane creates her first simple design. It is not perfect, but she is proud. She shares it with her friends. This is really good! one friend says. Imane keeps learning. Months later, she can create nice designs for local shops. She earns a little money doing something she loves. If I can learn this way, anyone can, Imane says.",
+  ar:"تريد إيمان أن تتعلم شيئًا جديدًا، ولا تملك المال لدورات مكلفة، لكن لديها هاتفًا متصلًا بالإنترنت. تبحث على الإنترنت وتجد دروس فيديو مجانية عن التصميم الجرافيكي. في كل مساء، بعد إنهاء أعمال المنزل، تشاهد درسًا واحدًا. في البداية يكون الأمر صعبًا، ولا تفهم أشياء كثيرة، لكنها لا تستسلم. تتدرب كل يوم، ولو لثلاثين دقيقة فقط. بعد بضعة أسابيع، تصمم إيمان أول تصميم بسيط لها؛ ليس مثاليًا، لكنها تشعر بالفخر، وتشاركه مع صديقاتها. تقول إحدى صديقاتها: هذا رائع حقًا! تستمر إيمان في التعلم، وبعد أشهر، تصبح قادرة على تصميم أعمال جميلة لمحلات محلية، فتكسب بعض المال من شيء تحبه. تقول إيمان: إذا كنت أنا قادرة على التعلم بهذه الطريقة، فأي شخص يستطيع ذلك.",
+  vocab:[{w:"searches",ar:"\u064a\u0628\u062d\u062b",ex:"She searches online for free lessons."},{w:"lessons",ar:"\u062f\u0631\u0648\u0633",ex:"She watches one lesson every evening."},{w:"practices",ar:"\u062a\u062a\u0645\u0631\u0651\u0646",ex:"She practices every day."},{w:"designs",ar:"\u062a\u0635\u0627\u0645\u064a\u0645",ex:"She can create nice designs."},{w:"earns",ar:"\u062a\u0643\u0633\u0628",ex:"She earns a little money."}],
+  quiz:[{"type": "mc", "q": "What does Imane learn online?", "options": ["Graphic design", "Cooking", "Swimming"], "correct": 0}, {"type": "tf", "q": "Imane gives up after the first difficult week.", "options": ["True", "False"], "correct": 1}, {"type": "fill", "q": "Imane practices every day, even for ___ minutes.", "options": ["thirty", "five", "sixty"], "correct": 0}, {"type": "mc", "q": "What does Imane do with her new skill?", "options": ["Earns money designing for local shops", "Opens a restaurant", "Becomes a teacher"], "correct": 0}]
+}
+];
+
+const container = document.getElementById('storiesGrid');
+let currentUtterance = null;
+let currentBtn = null;
+let englishVoice = null;
+
+function pickVoice(){
+  const voices = speechSynthesis.getVoices();
+  englishVoice = voices.find(v => v.lang === 'en-US') ||
+                 voices.find(v => v.lang && v.lang.startsWith('en')) ||
+                 null;
+}
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = pickVoice;
+  pickVoice();
+}
+
+function buildWordSpans(text){
+  const re = /\S+/g;
+  let match;
+  let html = '';
+  let last = 0;
+  const spans = [];
+  while((match = re.exec(text)) !== null){
+    html += text.slice(last, match.index);
+    const id = spans.length;
+    html += '<span class="word" data-i="'+id+'">' + match[0] + '</span>';
+    spans.push({start: match.index, end: match.index + match[0].length});
+    last = match.index + match[0].length;
+  }
+  html += text.slice(last);
+  return {html, spans};
+}
+
+function stopSpeaking(){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+  }
+  if(currentBtn){
+    currentBtn.classList.remove('playing');
+    currentBtn.setAttribute('aria-label','استمع للقصة');
+  }
+  currentUtterance = null;
+  currentBtn = null;
+}
+
+/* ---- VOCABULARY: shared helpers ---- */
+function getSavedWords(){
+  try{ return JSON.parse(localStorage.getItem('storystep-saved') || '[]'); }
+  catch(e){ return []; }
+}
+function setSavedWords(arr){
+  try{ localStorage.setItem('storystep-saved', JSON.stringify(arr)); }catch(e){}
+}
+function getXpEarnedWords(){
+  try{ return JSON.parse(localStorage.getItem('storystep-xp-words') || '[]'); }
+  catch(e){ return []; }
+}
+function grantWordXPOnce(key){
+  let earned = getXpEarnedWords();
+  if(earned.includes(key)) return false;
+  earned.push(key);
+  try{ localStorage.setItem('storystep-xp-words', JSON.stringify(earned)); }catch(e){}
+  addXP(5);
+  return true;
+}
+function wordKey(storyIdx, vocabIdx){ return storyIdx + '-' + vocabIdx; }
+function isSaved(storyIdx, vocabIdx){ return getSavedWords().includes(wordKey(storyIdx, vocabIdx)); }
+function toggleSaved(storyIdx, vocabIdx){
+  const key = wordKey(storyIdx, vocabIdx);
+  let saved = getSavedWords();
+  if(saved.includes(key)){ saved = saved.filter(k => k !== key); }
+  else{ saved.push(key); }
+  setSavedWords(saved);
+  return saved.includes(key);
+}
+function speakWord(word){
+  if(!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(word);
+  if(englishVoice) u.voice = englishVoice;
+  u.lang = 'en-US';
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+function renderVocabCard(v, storyIdx, vocabIdx){
+  const saved = isSaved(storyIdx, vocabIdx);
+  return `
+    <div class="vocab-card" data-story="${storyIdx}" data-vocab="${vocabIdx}">
+      <div class="vocab-top">
+        <span class="vocab-word">${v.w}</span>
+        <button class="icon-btn speak-word" aria-label="نطق الكلمة" title="استمعي للكلمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
+        </button>
+      </div>
+      <div class="vocab-ar">${v.ar}</div>
+      <div class="vocab-ex">${v.ex}</div>
+      <div class="vocab-actions">
+        <button class="save-btn ${saved ? 'saved' : ''}">${saved ? '★ محفوظة' : '☆ احفظ'}</button>
+      </div>
+    </div>
+  `;
+}
+function wireVocabCards(scope){
+  scope.querySelectorAll('.vocab-card').forEach(elCard => {
+    const si = parseInt(elCard.dataset.story, 10);
+    const vi = parseInt(elCard.dataset.vocab, 10);
+    const word = STORIES[si].vocab[vi].w;
+    elCard.querySelector('.speak-word').addEventListener('click', () => speakWord(word));
+    const saveBtn = elCard.querySelector('.save-btn');
+    saveBtn.addEventListener('click', () => {
+      const nowSaved = toggleSaved(si, vi);
+      saveBtn.classList.toggle('saved', nowSaved);
+      saveBtn.textContent = nowSaved ? '★ محفوظة' : '☆ احفظ';
+      if(nowSaved) grantWordXPOnce(wordKey(si, vi));
+      if(document.getElementById('vocabulary')) renderVocabPage();
+      renderDashboard();
+    });
+  });
+}
+
+STORIES.forEach((story, idx) => {
+  const card = document.createElement('div');
+  card.className = 'story';
+  card.id = 'story-card-' + idx;
+
+  const {html, spans} = buildWordSpans(story.en);
+  const wordTotal = spans.length;
+  const durationMin = Math.max(1, Math.round(wordTotal / 130));
+
+  card.innerHTML = `
+    <div class="story-head">
+      <div class="titles">
+        <div class="meta-row">
+          <span class="badge badge-level">A1 · قصة ${idx+1}</span>
+          <span class="badge-meta">⏱ ${durationMin} د</span>
+          <span class="badge-meta">· ${wordTotal} كلمة</span>
+        </div>
+        <h4>${story.title}</h4>
+        <div class="title-ar">${story.titleAr}</div>
+      </div>
+      <div class="controls">
+        <button class="play-btn" aria-label="استمع للقصة">
+          <span class="waves"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="story-body">
+      <div class="player-bar">
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <span class="word-count">0 / ${wordTotal}</span>
+        <select class="speed-select">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+      <div class="en-text">${html}</div>
+      <button class="toggle-ar">إظهار الترجمة العربية ▾</button>
+      <div class="ar-text">${story.ar}</div>
+      <button class="vocab-toggle">📚 كلمات جديدة من هذه القصة (${story.vocab.length}) ▾</button>
+      <div class="vocab-grid"></div>
+      <br>
+      <button class="practice-toggle">📝 تمرين على هذه القصة (${story.quiz.length} أسئلة)</button>
+    </div>
+  `;
+
+  const playBtn = card.querySelector('.play-btn');
+  const enText = card.querySelector('.en-text');
+  const wordEls = enText.querySelectorAll('.word');
+  const toggleBtn = card.querySelector('.toggle-ar');
+  const arDiv = card.querySelector('.ar-text');
+  const progressFill = card.querySelector('.progress-fill');
+  const progressTrack = card.querySelector('.progress-track');
+  const wordCountLabel = card.querySelector('.word-count');
+  const speedSelect = card.querySelector('.speed-select');
+
+  toggleBtn.addEventListener('click', () => {
+    const shown = arDiv.classList.toggle('shown');
+    toggleBtn.textContent = shown ? 'إخفاء الترجمة العربية ▴' : 'إظهار الترجمة العربية ▾';
+  });
+
+  const vocabToggle = card.querySelector('.vocab-toggle');
+  const vocabGrid = card.querySelector('.vocab-grid');
+  vocabGrid.innerHTML = story.vocab.map((v, vi) => renderVocabCard(v, idx, vi)).join('');
+  vocabToggle.addEventListener('click', () => {
+    const shown = vocabGrid.classList.toggle('shown');
+    vocabToggle.textContent = (shown ? '📚 إخفاء الكلمات الجديدة ▴' : `📚 كلمات جديدة من هذه القصة (${story.vocab.length}) ▾`);
+  });
+  wireVocabCards(vocabGrid);
+
+  const practiceBtn = card.querySelector('.practice-toggle');
+  practiceBtn.addEventListener('click', () => openQuiz(story.quiz, story.title, idx));
+
+
+  function speakStory(){
+    if(!('speechSynthesis' in window)){
+      alert('متصفحك لا يدعم القراءة الصوتية. يرجى استخدام متصفح Chrome.');
+      return;
+    }
+    if(currentBtn === playBtn){
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+
+    const utter = new SpeechSynthesisUtterance(story.en);
+    if(englishVoice) utter.voice = englishVoice;
+    utter.lang = 'en-US';
+    utter.rate = parseFloat(speedSelect.value);
+
+    utter.onboundary = (e) => {
+      if(e.name === 'word'){
+        wordEls.forEach(w => w.classList.remove('active'));
+        let target = null;
+        let targetIdx = 0;
+        for(const w of wordEls){
+          const i = parseInt(w.dataset.i, 10);
+          const s = spans[i];
+          if(s.start <= e.charIndex && e.charIndex < s.end){
+            target = w; targetIdx = i;
+            break;
+          }
+        }
+        if(!target){
+          for(const w of wordEls){
+            const i = parseInt(w.dataset.i, 10);
+            if(spans[i].start >= e.charIndex){ target = w; targetIdx = i; break; }
+          }
+        }
+        if(target){
+          target.classList.add('active');
+          const pct = Math.round(((targetIdx+1) / wordTotal) * 100);
+          progressFill.style.width = pct + '%';
+          wordCountLabel.textContent = (targetIdx+1) + ' / ' + wordTotal;
+        }
+      }
+    };
+
+    utter.onend = () => {
+      wordEls.forEach(w => w.classList.remove('active'));
+      progressFill.style.width = '100%';
+      wordCountLabel.textContent = wordTotal + ' / ' + wordTotal;
+      stopSpeaking();
+    };
+    utter.onerror = () => {
+      wordEls.forEach(w => w.classList.remove('active'));
+      stopSpeaking();
+    };
+
+    currentUtterance = utter;
+    currentBtn = playBtn;
+    progressFill.style.width = '0%';
+    wordCountLabel.textContent = '0 / ' + wordTotal;
+    playBtn.classList.add('playing');
+    playBtn.setAttribute('aria-label','إيقاف القراءة');
+    speechSynthesis.speak(utter);
+  }
+
+  playBtn.addEventListener('click', speakStory);
+
+  container.appendChild(card);
+});
+
+/* ---- VOCAB PAGE ---- */
+let currentVocabTab = 'all';
+function allVocabEntries(){
+  const list = [];
+  STORIES.forEach((s, si) => s.vocab.forEach((v, vi) => list.push({si, vi, v, storyTitleAr: s.titleAr})));
+  return list;
+}
+function renderVocabPage(){
+  const grid = document.getElementById('vocabPageGrid');
+  const empty = document.getElementById('vocabEmpty');
+  let entries = allVocabEntries();
+  if(currentVocabTab === 'saved'){
+    const saved = getSavedWords();
+    entries = entries.filter(e => saved.includes(wordKey(e.si, e.vi)));
+  }
+  if(entries.length === 0){
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    empty.innerHTML = currentVocabTab === 'saved'
+      ? 'لم تُحفظ أي كلمات بعد. اضغط على ☆ بجانب أي كلمة داخل القصص لحفظها هنا.<br><a href="#stories">تصفّح القصص</a>'
+      : 'لا توجد كلمات بعد.';
+    return;
+  }
+  grid.style.display = 'grid';
+  empty.style.display = 'none';
+  grid.innerHTML = entries.map(e => renderVocabCard(e.v, e.si, e.vi)).join('');
+  wireVocabCards(grid);
+}
+document.querySelectorAll('.vtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentVocabTab = btn.dataset.tab;
+    renderVocabPage();
+  });
+});
+renderVocabPage();
+
+/* ---- FLASHCARDS ---- */
+let fcDeck = [];
+let fcIndex = 0;
+const fcOverlay = document.getElementById('fcOverlay');
+const fcWord = document.getElementById('fcWord');
+const fcAnswer = document.getElementById('fcAnswer');
+const fcHint = document.getElementById('fcHint');
+const fcProgress = document.getElementById('fcProgress');
+const fcCard = document.getElementById('fcCard');
+
+function buildFcDeck(){
+  const saved = getSavedWords();
+  const entries = allVocabEntries();
+  let deck = entries.filter(e => saved.includes(wordKey(e.si, e.vi)));
+  if(deck.length === 0) deck = entries.slice(0, 15);
+  for(let i = deck.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+function showFcCard(){
+  if(fcDeck.length === 0){
+    fcWord.textContent = '—';
+    fcAnswer.textContent = 'احفظ بعض الكلمات أولاً';
+    fcProgress.textContent = '0 / 0';
+    return;
+  }
+  const entry = fcDeck[fcIndex];
+  fcWord.textContent = entry.v.w;
+  fcAnswer.textContent = entry.v.ar;
+  fcAnswer.classList.remove('shown');
+  fcHint.style.display = 'block';
+  fcProgress.textContent = (fcIndex + 1) + ' / ' + fcDeck.length;
+}
+function nextFcCard(){
+  if(fcDeck.length === 0) return;
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  showFcCard();
+}
+document.getElementById('openFlashcards').addEventListener('click', () => {
+  fcDeck = buildFcDeck();
+  fcIndex = 0;
+  fcOverlay.classList.add('open');
+  showFcCard();
+});
+document.getElementById('fcClose').addEventListener('click', () => fcOverlay.classList.remove('open'));
+fcOverlay.addEventListener('click', (e) => { if(e.target === fcOverlay) fcOverlay.classList.remove('open'); });
+fcCard.addEventListener('click', () => {
+  fcAnswer.classList.add('shown');
+  fcHint.style.display = 'none';
+});
+document.getElementById('fcKnow').addEventListener('click', nextFcCard);
+document.getElementById('fcAgain').addEventListener('click', nextFcCard);
+
+
+/* ---- QUIZ ENGINE ---- */
+const quizOverlay = document.getElementById('quizOverlay');
+const quizBody = document.getElementById('quizBody');
+const quizResult = document.getElementById('quizResult');
+const quizProgressLabel = document.getElementById('quizProgressLabel');
+const quizProgressFill = document.getElementById('quizProgressFill');
+const quizTypeBadge = document.getElementById('quizTypeBadge');
+const quizQuestion = document.getElementById('quizQuestion');
+const quizOptions = document.getElementById('quizOptions');
+const quizNext = document.getElementById('quizNext');
+
+const TYPE_LABELS = {mc:'اختيار متعدد', tf:'صح أم خطأ', fill:'أكملي الفراغ'};
+
+let quizQuestions = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizStoryIdx = null;
+
+function openQuiz(questions, title, storyIdx){
+  quizQuestions = questions;
+  quizIdx = 0;
+  quizScore = 0;
+  quizStoryIdx = (typeof storyIdx === 'number') ? storyIdx : null;
+  quizOverlay.classList.add('open');
+  quizBody.style.display = 'block';
+  quizResult.classList.remove('shown');
+  showQuizQuestion();
+}
+function showQuizQuestion(){
+  quizAnswered = false;
+  const q = quizQuestions[quizIdx];
+  quizProgressLabel.textContent = 'Question ' + (quizIdx+1) + ' / ' + quizQuestions.length;
+  quizProgressFill.style.width = Math.round((quizIdx / quizQuestions.length) * 100) + '%';
+  quizTypeBadge.textContent = TYPE_LABELS[q.type] || 'سؤال';
+  quizQuestion.textContent = q.q;
+  quizOptions.innerHTML = q.options.map((opt, i) =>
+    `<button class="quiz-option" data-i="${i}">${opt}</button>`
+  ).join('');
+  quizNext.classList.remove('shown');
+  quizOptions.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => handleQuizAnswer(btn, q));
+  });
+}
+function handleQuizAnswer(btn, q){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const chosen = parseInt(btn.dataset.i, 10);
+  const allOpts = quizOptions.querySelectorAll('.quiz-option');
+  allOpts.forEach(o => o.setAttribute('disabled','true'));
+  allOpts[q.correct].classList.add('correct');
+  if(chosen === q.correct){
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+  }
+  quizNext.classList.add('shown');
+}
+quizNext.addEventListener('click', () => {
+  quizIdx++;
+  if(quizIdx >= quizQuestions.length){
+    showQuizResult();
+  } else {
+    showQuizQuestion();
+  }
+});
+function showQuizResult(){
+  quizBody.style.display = 'none';
+  quizResult.classList.add('shown');
+  quizProgressFill.style.width = '100%';
+  const total = quizQuestions.length;
+  const pct = Math.round((quizScore/total)*100);
+  document.getElementById('quizScoreBig').textContent = quizScore + ' / ' + total;
+
+  let msg;
+  if(pct >= 80) msg = 'أحسنت! القصة مكتملة ✅';
+  else if(pct >= 50) msg = 'جيد، واصل التمرين — تحتاج 80% لإكمال القصة 💪';
+  else msg = 'حاول مرة أخرى، أنت تتحسن 🌱';
+  document.getElementById('quizScoreLabel').textContent = pct + '% — ' + msg;
+
+  incrementQuizzesCompleted();
+  let xpGained = 20;
+  if(pct >= 80 && quizStoryIdx !== null){
+    const wasNew = markStoryCompleted(quizStoryIdx);
+    if(wasNew) xpGained += 50;
+  }
+  addXP(xpGained);
+  renderDashboard();
+}
+document.getElementById('quizRetry').addEventListener('click', () => {
+  quizIdx = 0; quizScore = 0;
+  quizBody.style.display = 'block';
+  quizResult.classList.remove('shown');
+  showQuizQuestion();
+});
+document.getElementById('quizDone').addEventListener('click', () => quizOverlay.classList.remove('open'));
+document.getElementById('quizClose').addEventListener('click', () => quizOverlay.classList.remove('open'));
+quizOverlay.addEventListener('click', (e) => { if(e.target === quizOverlay) quizOverlay.classList.remove('open'); });
+
+
+/* ---- GAMIFICATION: XP / STREAK / COMPLETION ---- */
+function getXP(){
+  try{ return parseInt(localStorage.getItem('storystep-xp') || '0', 10); }catch(e){ return 0; }
+}
+function addXP(n){
+  try{ localStorage.setItem('storystep-xp', String(getXP() + n)); }catch(e){}
+}
+function getCompletedStories(){
+  try{ return JSON.parse(localStorage.getItem('storystep-completed') || '[]'); }catch(e){ return []; }
+}
+function markStoryCompleted(idx){
+  let completed = getCompletedStories();
+  if(completed.includes(idx)) return false;
+  completed.push(idx);
+  try{ localStorage.setItem('storystep-completed', JSON.stringify(completed)); }catch(e){}
+  return true;
+}
+function getQuizzesCompleted(){
+  try{ return parseInt(localStorage.getItem('storystep-quizzes-done') || '0', 10); }catch(e){ return 0; }
+}
+function incrementQuizzesCompleted(){
+  try{ localStorage.setItem('storystep-quizzes-done', String(getQuizzesCompleted() + 1)); }catch(e){}
+}
+function updateStreak(){
+  const today = new Date().toDateString();
+  let last = null, streak = 0;
+  try{
+    last = localStorage.getItem('storystep-last-active');
+    streak = parseInt(localStorage.getItem('storystep-streak') || '0', 10);
+  }catch(e){}
+  if(last === today){
+    return streak || 1;
+  }
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if(last === yesterday){
+    streak = streak + 1;
+  } else {
+    streak = 1;
+  }
+  try{
+    localStorage.setItem('storystep-last-active', today);
+    localStorage.setItem('storystep-streak', String(streak));
+  }catch(e){}
+  return streak;
+}
+
+const ACHIEVEMENTS = [
+  {icon:'🏆', name:'أول قصة', desc:'أكمل أول قصة وتمرينها', check: (s) => s.completed.length >= 1},
+  {icon:'📚', name:'جامع الكلمات', desc:'احفظ 50 كلمة', check: (s) => s.savedWords >= 50},
+  {icon:'🔥', name:'سلسلة 7 أيام', desc:'تعلّم 7 أيام متتالية', check: (s) => s.streak >= 7},
+  {icon:'🎯', name:'خبير التمارين', desc:'أكمل 10 تمارين', check: (s) => s.quizzesDone >= 10},
+];
+
+function computeStats(){
+  return {
+    completed: getCompletedStories(),
+    savedWords: getSavedWords().length,
+    quizzesDone: getQuizzesCompleted(),
+    streak: updateStreak(),
+    xp: getXP(),
+  };
+}
+
+function renderDashboard(){
+  const s = computeStats();
+  const totalStories = STORIES.length;
+  const pct = Math.round((s.completed.length / totalStories) * 100);
+
+  document.getElementById('dashPct').textContent = pct + '%';
+  document.getElementById('dashProgressFill').style.width = pct + '%';
+  document.getElementById('dashProgressSub').textContent = s.completed.length + ' / ' + totalStories + ' قصة مكتملة';
+
+  document.getElementById('welcomeMsg').textContent = s.xp > 0 ? 'أهلاً بعودتك 👋' : 'ابدأ أول قصة لترى تقدمك هنا 👋';
+
+  document.getElementById('statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">📖</div><div class="stat-value">${s.completed.length}</div><div class="stat-label">قصص مكتملة</div></div>
+    <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-value">${s.savedWords}</div><div class="stat-label">كلمات محفوظة</div></div>
+    <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-value">${s.quizzesDone}</div><div class="stat-label">تمارين مكتملة</div></div>
+    <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">${s.streak}</div><div class="stat-label">أيام متتالية</div></div>
+  `;
+
+  const continueCard = document.getElementById('continueCard');
+  const nextIdx = STORIES.findIndex((_, i) => !s.completed.includes(i));
+  if(nextIdx === -1){
+    continueCard.innerHTML = `
+      <div class="continue-info">
+        <div class="continue-label">🎉 أكملت كل القصص المتاحة!</div>
+        <div class="continue-title">أحسنت — بانتظار مستويات جديدة قريباً</div>
+      </div>
+    `;
+  } else {
+    const next = STORIES[nextIdx];
+    const label = s.completed.length === 0 ? 'ابدأ أول قصة' : 'أكمل التعلّم';
+    continueCard.innerHTML = `
+      <div class="continue-info">
+        <div class="continue-label">${label}</div>
+        <div class="continue-title">${next.title}</div>
+      </div>
+      <a href="#story-card-${nextIdx}" class="btn btn-primary" id="continueBtn">استمر ←</a>
+    `;
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        const el = document.getElementById('story-card-' + nextIdx);
+        if(el) el.style.boxShadow = '0 0 0 3px var(--primary)';
+      }, 400);
+    });
+  }
+
+  document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENTS.map(a => {
+    const unlocked = a.check(s);
+    return `
+      <div class="achievement-card ${unlocked ? 'unlocked' : ''}">
+        <div class="ach-icon">${a.icon}</div>
+        <div>
+          <div class="ach-name">${a.name}</div>
+          <div class="ach-desc">${a.desc}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+renderDashboard();
+
+/* ---- MOBILE NAV ---- */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+if(hamburgerBtn && mobileNav){
+  hamburgerBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape'){
+    fcOverlay.classList.remove('open');
+    quizOverlay.classList.remove('open');
+    if(mobileNav){
+      mobileNav.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+});
+
+
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const MOON = '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
+const SUN = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>';
+
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  themeIcon.innerHTML = theme === 'dark' ? MOON : SUN;
+  themeIcon.setAttribute('stroke', theme === 'dark' ? 'none' : 'currentColor');
+  themeIcon.setAttribute('fill', theme === 'dark' ? 'currentColor' : 'none');
+  try{ localStorage.setItem('storystep-theme', theme); }catch(e){}
+}
+
+let savedTheme = 'light';
+try{
+  savedTheme = localStorage.getItem('storystep-theme') ||
+    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}catch(e){}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+</script>
+
+</body>
+</html>
